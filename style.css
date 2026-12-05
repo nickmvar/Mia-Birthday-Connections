@@ -1,0 +1,231 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #222222;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 16px;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 520px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.header p {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.game-info {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+#mistakes {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.solved-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.solved-group {
+    min-height: 76px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 12px;
+    animation: appear 0.25s ease;
+}
+
+.solved-group h3 {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.solved-group p {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.yellow {
+    background: #f9df6d;
+}
+
+.green {
+    background: #a0c35a;
+}
+
+.blue {
+    background: #b0c4ef;
+}
+
+.purple {
+    background: #ba81c5;
+}
+
+.word-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.word-tile {
+    background: #efefe6;
+    border: none;
+    border-radius: 6px;
+    min-height: 85px;
+    padding: 8px 3px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    transition: background 0.15s, transform 0.15s;
+}
+
+.word-tile:hover {
+    background: #e1e1d8;
+}
+
+.word-tile.selected {
+    background: #5a594e;
+    color: white;
+}
+
+.word-tile:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.control-btn,
+.submit-btn {
+    border: 1.5px solid #222;
+    border-radius: 30px;
+    padding: 11px 20px;
+    background: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.control-btn:hover {
+    background: #222;
+    color: white;
+}
+
+.submit-btn {
+    background: #222;
+    color: white;
+}
+
+.submit-btn:hover:not(:disabled) {
+    background: #444;
+}
+
+.submit-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.message {
+    min-height: 35px;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.end-screen {
+    text-align: center;
+    margin-top: 25px;
+    padding: 20px;
+    background: #f4f4f0;
+    border-radius: 8px;
+}
+
+.end-screen h2 {
+    margin-bottom: 10px;
+}
+
+.end-screen p {
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 420px) {
+    body {
+        padding: 25px 10px;
+    }
+
+    .header h1 {
+        font-size: 32px;
+    }
+
+    .word-grid {
+        gap: 5px;
+    }
+
+    .word-tile {
+        min-height: 75px;
+        font-size: 11px;
+    }
+
+    .control-btn,
+    .submit-btn {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+}
